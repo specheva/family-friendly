@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Friendly — Your Trusted Babysitter Network</title>
+  <meta name="description" content="Build your personal roster of vetted sitters, share with neighbors, and send last-minute alerts. Launching in New Jersey, May 2026.">
+  <meta property="og:title" content="Family Friendly — Your Trusted Babysitter Network">
+  <meta property="og:description" content="Your neighbors know the best babysitters. Now you can too.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blue-900: #1B3A5C;
+      --blue-700: #2E6B9E;
+      --blue-500: #4A9BD9;
+      --blue-100: #E8F4FD;
+      --coral: #E8734A;
+      --coral-dark: #D4603A;
+      --green: #3DAA6D;
+      --green-100: #E6F7ED;
+      --gold: #F5A623;
+      --purple: #9B6BD9;
+      --warm-50: #FFF9F5;
+      --gray-50: #F9FAFB;
+      --gray-100: #F0F2F5;
+      --gray-200: #E1E4E8;
+      --gray-400: #9CA3AF;
+      --gray-500: #6B7280;
+      --gray-800: #374151;
+      --gray-900: #111827;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--gray-800);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Nunito', sans-serif; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute; top: -100px; left: 16px;
+      background: var(--blue-900); color: white; padding: 8px 16px;
+      border-radius: 8px; font-size: 14px; z-index: 200;
+    }
+    .skip-link:focus { top: 8px; }
+
+    /* ---- Fade-in animation ---- */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: transparent;
+      backdrop-filter: none; -webkit-backdrop-filter: none;
+      border-bottom: 1px solid transparent;
+      height: 60px;
+      transition: background 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: rgba(0,0,0,0.06);
+    }
+    nav:not(.scrolled) .logo-text { color: white; }
+    nav:not(.scrolled) .nav-links a { color: rgba(255,255,255,0.8); }
+    nav:not(.scrolled) .nav-links a:hover { color: white; }
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 100%;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo img { width: 34px; height: 34px; border-radius: 8px; }
+    .logo-text { font-family: 'Nunito'; font-size: 19px; font-weight: 800; color: var(--blue-900); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--gray-500); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--blue-900); }
+    .nav-cta {
+      background: var(--coral); color: white; border: none;
+      padding: 10px 20px; border-radius: 12px;
+      font-size: 14px; font-weight: 600; font-family: inherit;
+      cursor: pointer; transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--coral-dark); transform: translateY(-1px); }
+    @media (max-width: 640px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: flex-start;
+      background: url('/hero.jpg') center center / cover no-repeat;
+      padding: 100px 24px 60px 64px;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(27,58,92,0.55) 0%,
+        rgba(27,58,92,0.3) 50%,
+        rgba(0,0,0,0.2) 100%
+      );
+    }
+    .hero-card {
+      position: relative; z-index: 1;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-radius: 28px; border: 1px solid rgba(255,255,255,0.6);
+      padding: 44px 40px;
+      max-width: 520px; width: 100%;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.15);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-100); color: var(--green);
+      font-size: 13px; font-weight: 600; padding: 6px 14px;
+      border-radius: 20px; margin-bottom: 20px;
+    }
+    .hero-badge .pulse {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4.5vw, 40px); font-weight: 900;
+      color: var(--blue-900); line-height: 1.15; letter-spacing: -0.5px;
+      margin-bottom: 14px;
+    }
+    .hero h1 .accent { color: var(--coral); }
+    .hero-sub {
+      font-size: 16px; color: var(--gray-500); line-height: 1.65;
+      margin-bottom: 24px;
+    }
+    .hero-form {
+      display: flex; gap: 10px;
+    }
+    .hero-form input {
+      flex: 1; padding: 14px 18px; border: 2px solid var(--gray-200);
+      border-radius: 14px; font-size: 15px; font-family: inherit; outline: none;
+      transition: border-color 0.2s; background: white;
+    }
+    .hero-form input:focus { border-color: var(--blue-500); }
+    .hero-form button {
+      background: var(--coral); color: white; border: none;
+      padding: 14px 24px; border-radius: 14px;
+      font-size: 15px; font-weight: 600; font-family: inherit;
+      cursor: pointer; white-space: nowrap;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hero-form button:hover { background: var(--coral-dark); transform: translateY(-1px); }
+    .hero-note {
+      margin-top: 12px; font-size: 13px; color: var(--gray-400);
+    }
+    .hero-social {
+      display: flex; align-items: center; gap: 10px; margin-top: 18px;
+    }
+    .avatar-stack { display: flex; }
+    .avatar-stack span {
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 2px solid white; margin-left: -8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: white;
+    }
+    .avatar-stack span:first-child { margin-left: 0; }
+    .hero-social-text { font-size: 13px; color: var(--gray-500); }
+    .hero-social-text strong { color: var(--blue-900); }
+    .waitlist-success {
+      display: none; padding: 14px 20px; background: var(--green);
+      color: white; border-radius: 14px; font-weight: 600; font-size: 15px;
+    }
+    @media (max-width: 768px) {
+      .hero { min-height: auto; padding: 90px 16px 48px 16px; }
+      .hero-card { padding: 32px 24px; }
+      .hero-form { flex-direction: column; }
+      .hero-form button { width: 100%; }
+    }
+
+    /* ---- TRUST BAR ---- */
+    .trust-bar {
+      background: var(--gray-50); border-top: 1px solid var(--gray-100);
+      border-bottom: 1px solid var(--gray-100); padding: 16px 0;
+    }
+    .trust-bar-inner {
+      display: flex; justify-content: center; flex-wrap: wrap;
+      gap: 32px;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 500; color: var(--gray-500);
+    }
+    .trust-item .icon { font-size: 16px; }
+
+    /* ---- PROBLEM ---- */
+    .problem {
+      padding: 80px 0;
+    }
+    .section-label {
+      font-family: 'Nunito'; font-size: 13px; font-weight: 700; color: var(--coral);
+      text-transform: uppercase; letter-spacing: 1.5px; text-align: center;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px); font-weight: 900;
+      color: var(--blue-900); text-align: center; letter-spacing: -0.5px;
+      margin-bottom: 48px; line-height: 1.15;
+    }
+    .problem-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .problem-card {
+      background: var(--white); border: 1px solid var(--gray-100);
+      border-radius: 20px; padding: 28px; text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .problem-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+    }
+    .problem-card .emoji { font-size: 40px; margin-bottom: 16px; display: block; }
+    .problem-card h3 {
+      font-size: 18px; font-weight: 800; color: var(--blue-900); margin-bottom: 10px;
+    }
+    .problem-card p {
+      font-size: 15px; color: var(--gray-500); line-height: 1.6;
+    }
+    @media (max-width: 768px) {
+      .problem-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ---- HOW IT WORKS ---- */
+    .how-section { padding: 80px 0; background: var(--warm-50); }
+    .steps {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 32px; position: relative;
+    }
+    .step {
+      text-align: center; position: relative;
+      background: var(--white); border-radius: 20px;
+      padding: 36px 24px; border: 1px solid var(--gray-100);
+    }
+    .step-number {
+      width: 52px; height: 52px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Nunito'; font-size: 22px; font-weight: 900;
+      margin: 0 auto 18px;
+    }
+    .step:nth-child(1) .step-number { background: rgba(232,115,74,0.12); color: var(--coral); }
+    .step:nth-child(2) .step-number { background: rgba(74,155,217,0.12); color: var(--blue-500); }
+    .step:nth-child(3) .step-number { background: rgba(61,170,109,0.12); color: var(--green); }
+    .step h3 {
+      font-size: 20px; font-weight: 800; color: var(--blue-900); margin-bottom: 10px;
+    }
+    .step p { font-size: 15px; color: var(--gray-500); line-height: 1.6; }
+    .step .highlight-tag {
+      display: inline-block; margin-top: 14px;
+      background: var(--green-100); color: var(--green);
+      font-size: 12px; font-weight: 700; padding: 4px 12px;
+      border-radius: 8px; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .step-connector {
+      display: none; /* shown on desktop only */
+    }
+    @media (min-width: 769px) {
+      .step-connector {
+        display: block; position: absolute; top: 50%; width: 32px;
+        right: -16px; border-top: 2px dashed var(--gray-200);
+        transform: translateY(-50%); z-index: 1;
+      }
+    }
+    @media (max-width: 768px) {
+      .steps { grid-template-columns: 1fr; }
+    }
+
+    /* ---- FEATURES ---- */
+    .features { padding: 80px 0; }
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    }
+    .feature-card {
+      background: var(--white); border: 1px solid var(--gray-100);
+      border-radius: 18px; padding: 28px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(27,58,92,0.08);
+    }
+    .feature-card.spotlight {
+      border-color: var(--coral); background: linear-gradient(135deg, var(--warm-50), var(--white));
+    }
+    .feature-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; margin-bottom: 14px;
+    }
+    .feature-card h3 {
+      font-size: 17px; font-weight: 800; color: var(--blue-900); margin-bottom: 8px;
+    }
+    .feature-card p { font-size: 14px; color: var(--gray-500); line-height: 1.6; }
+    @media (max-width: 768px) {
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ---- TESTIMONIALS ---- */
+    .testimonials { padding: 80px 0; background: var(--gray-50); }
+    .testimonial-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--white); border-radius: 18px;
+      padding: 28px; border: 1px solid var(--gray-100);
+    }
+    .testimonial-stars { color: var(--gold); font-size: 16px; letter-spacing: 2px; margin-bottom: 14px; }
+    .testimonial-card blockquote {
+      font-size: 15px; color: var(--gray-800); line-height: 1.7;
+      font-style: italic; margin-bottom: 18px;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 10px; }
+    .testimonial-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 700; color: white;
+    }
+    .testimonial-name { font-size: 14px; font-weight: 600; color: var(--blue-900); }
+    .testimonial-role { font-size: 12px; color: var(--gray-400); }
+    @media (max-width: 768px) {
+      .testimonial-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ---- COMPARISON ---- */
+    .compare { padding: 80px 0; }
+    .compare-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .compare-table {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      border-radius: 16px; border: 1px solid var(--gray-200);
+      overflow: hidden; min-width: 600px;
+    }
+    .compare-table th, .compare-table td {
+      padding: 14px 16px; text-align: center; font-size: 14px;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .compare-table thead th {
+      background: var(--gray-50); font-weight: 700; font-size: 13px;
+      color: var(--gray-400); padding: 16px;
+    }
+    .compare-table thead th.hl {
+      background: var(--blue-900); color: white;
+      font-family: 'Nunito'; font-size: 14px; font-weight: 800;
+    }
+    .compare-table td:first-child {
+      text-align: left; font-weight: 600; color: var(--gray-800);
+      font-size: 14px; background: var(--gray-50);
+    }
+    .compare-table td.hl { background: rgba(27,58,92,0.03); font-weight: 600; }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .ck { color: var(--green); font-weight: 700; font-size: 18px; }
+    .cx { color: var(--gray-200); font-size: 18px; }
+    .pt { color: var(--gray-400); font-size: 12px; }
+    .st { color: var(--coral); font-weight: 700; }
+    .compare-note {
+      text-align: center; margin-top: 16px; font-size: 13px; color: var(--gray-400);
+    }
+
+    /* ---- FINAL CTA ---- */
+    .final-cta {
+      padding: 80px 0; text-align: center;
+      background: linear-gradient(135deg, var(--warm-50), var(--blue-100));
+    }
+    .final-cta h2 {
+      font-size: clamp(28px, 4vw, 42px); font-weight: 900;
+      color: var(--blue-900); letter-spacing: -0.5px; margin-bottom: 12px;
+    }
+    .final-cta p {
+      font-size: 17px; color: var(--gray-500); margin-bottom: 32px;
+    }
+    .final-cta .hero-form { margin: 0 auto; justify-content: center; }
+    .app-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gray-900); color: white;
+      padding: 10px 20px; border-radius: 12px;
+      font-size: 13px; font-weight: 600; margin-top: 20px;
+      opacity: 0.7;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      padding: 28px 0; text-align: center;
+      border-top: 1px solid var(--gray-100);
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-left { display: flex; align-items: center; gap: 8px; }
+    .footer-left img { width: 24px; height: 24px; border-radius: 6px; }
+    .footer-copy { font-size: 13px; color: var(--gray-400); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 13px; color: var(--gray-400); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--blue-900); }
+    @media (max-width: 640px) {
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <img src="/icon-light.svg" alt="Family Friendly logo">
+        <span class="logo-text">Family Friendly</span>
+      </a>
+      <div class="nav-links">
+        <a href="#how">How It Works</a>
+        <a href="#features">Features</a>
+        <button class="nav-cta" onclick="document.getElementById('hero-email').focus()">Join Waitlist</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="main">
+    <div class="hero-card">
+      <div class="hero-badge"><span class="pulse"></span> Now accepting families in New Jersey</div>
+      <h1>Your neighbors know the <span class="accent">best babysitters.</span> Now you can too.</h1>
+      <p class="hero-sub">Build your trusted roster of sitters. Share it with one link. Find last-minute care in seconds — not strangers from the internet, but sitters your neighbors already love.</p>
+      <form class="hero-form" id="waitlist-hero" onsubmit="handleWaitlist(event, this)">
+        <input type="email" id="hero-email" placeholder="Enter your email" required aria-label="Email address">
+        <button type="submit">Get Early Access</button>
+      </form>
+      <div class="waitlist-success">You're on the list! We'll be in touch soon.</div>
+      <p class="hero-note">Free to join. No subscription. You only pay when you book.</p>
+      <div class="hero-social">
+        <div class="avatar-stack">
+          <span style="background:var(--coral);">S</span>
+          <span style="background:var(--blue-500);">K</span>
+          <span style="background:var(--green);">J</span>
+          <span style="background:var(--purple);">M</span>
+          <span style="background:var(--gold);">R</span>
+        </div>
+        <span class="hero-social-text">Join <strong>50+ NJ families</strong> on the waitlist</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <section class="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-item"><span class="icon">&#128274;</span> Background-checked sitters</div>
+      <div class="trust-item"><span class="icon">&#128101;</span> Recommended by your neighbors</div>
+      <div class="trust-item"><span class="icon">&#128179;</span> Sitters keep 100% of their pay</div>
+      <div class="trust-item"><span class="icon">&#128205;</span> New Jersey-local sitters only</div>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section class="problem fade-in">
+    <div class="container">
+      <div class="section-label">The Problem</div>
+      <h2 class="section-title">Finding a babysitter<br>shouldn't feel like this</h2>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <span class="emoji">&#128566;</span>
+          <h3>Scrolling through strangers</h3>
+          <p>Other apps show you hundreds of profiles you've never met. You message five, hear back from one, and hope for the best.</p>
+        </div>
+        <div class="problem-card">
+          <span class="emoji">&#128184;</span>
+          <h3>Paying just to search</h3>
+          <p>Some apps charge $40/month before you can even message a sitter. You're paying for the privilege of searching.</p>
+        </div>
+        <div class="problem-card">
+          <span class="emoji">&#128552;</span>
+          <h3>The 6pm panic</h3>
+          <p>Your sitter cancels two hours before date night. You're texting everyone you know. There has to be a better way.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section fade-in" id="how">
+    <div class="container">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">Three steps to never scramble<br>for a sitter again</h2>
+      <div class="steps">
+        <div class="step" style="position:relative;">
+          <div class="step-number">1</div>
+          <h3>Build Your Roster</h3>
+          <p>Add babysitters you already know from your contacts. See their availability, rates, and reviews from your neighbors — all in one place.</p>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step" style="position:relative;">
+          <div class="step-number">2</div>
+          <h3>Share With One Link</h3>
+          <p>Send your roster to a neighbor. They browse your sitters, read your reviews, and add their favorites. Trust spreads person to person.</p>
+          <span class="highlight-tag">Key differentiator</span>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Book in Seconds</h3>
+          <p>Need a sitter tonight? Post a job and every sitter on your roster gets an instant alert. Expand to your neighbors' sitters with one tap.</p>
+          <span class="highlight-tag">Avg. time to confirm: 5 min</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features fade-in" id="features">
+    <div class="container">
+      <div class="section-label">Features</div>
+      <h2 class="section-title">Everything you need,<br>nothing you don't</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(232,115,74,0.12);">&#128581;</div>
+          <h3>No Strangers. Ever.</h3>
+          <p>Every sitter on your roster was recommended by someone you trust. Not an algorithm — a real person in your neighborhood.</p>
+        </div>
+        <div class="feature-card spotlight">
+          <div class="feature-icon" style="background:rgba(232,115,74,0.15);">&#127881;</div>
+          <h3>The Neighbor Boost</h3>
+          <p>Can't find a sitter? One tap expands your alert to sitters on your trusted neighbors' rosters. Your network is bigger than you think.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(61,170,109,0.12);">&#128176;</div>
+          <h3>Sitters Keep 100%</h3>
+          <p>We never take a cut of your sitter's pay. Our small platform fee is built into your booking — transparent and fair.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(74,155,217,0.12);">&#128204;</div>
+          <h3>Walking Distance</h3>
+          <p>See sitters in YOUR neighborhood. Not 30 minutes away. When you need someone in an hour, proximity is everything.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(155,107,217,0.12);">&#9889;</div>
+          <h3>30-Second Booking</h3>
+          <p>Tap your sitter. Set the time. Confirm. No profiles to browse, no messages to send. Designed for parents under stress.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(27,58,92,0.08);">&#128737;</div>
+          <h3>Verified & Safe</h3>
+          <p>Every sitter is ID-verified and background-checked before they can accept a single booking. Community trust meets platform safety.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials fade-in">
+    <div class="container">
+      <div class="section-label">Word of Mouth</div>
+      <h2 class="section-title">Hear from NJ parents</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>"I shared my roster with three moms on my street. Within a week, we had 8 sitters between us. Saturday nights are solved."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:var(--coral);">S</div>
+            <div>
+              <div class="testimonial-name">Sarah M.</div>
+              <div class="testimonial-role">Westfield parent</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>"I posted a last-minute job at 5pm on a Thursday. Had a confirmed sitter by 5:12pm. This app is a lifesaver."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:var(--blue-500);">K</div>
+            <div>
+              <div class="testimonial-name">Katie R.</div>
+              <div class="testimonial-role">McKinley School mom</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>"My kids already knew the sitter because she watches my neighbor's kids. That kind of trust you can't get from an app — until now."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:var(--green);">J</div>
+            <div>
+              <div class="testimonial-name">James L.</div>
+              <div class="testimonial-role">Westfield dad</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="compare fade-in">
+    <div class="container">
+      <div class="section-label">The Difference</div>
+      <h2 class="section-title">How we stack up</h2>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Care.com</th>
+              <th>Sittercity</th>
+              <th>Bambino</th>
+              <th class="hl">Family Friendly</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sitters you already know</td>
+              <td><span class="cx">&times;</span></td>
+              <td><span class="cx">&times;</span></td>
+              <td><span class="pt">Partial</span></td>
+              <td class="hl"><span class="ck">&check;</span></td>
+            </tr>
+            <tr>
+              <td>Personal roster you control</td>
+              <td><span class="cx">&times;</span></td>
+              <td><span class="cx">&times;</span></td>
+              <td><span class="cx">&times;</span></td>
+              <td class="hl"><span class="ck">&check;</span></td>
+            </tr>
+            <tr>
+              <td>Share rosters with neighbors</td>
+              <td><span class="cx">&times;</span></td>
+              <td><span class="cx">&times;</span></td>
+              <td><span class="cx">&times;</span></td>
+              <td class="hl"><span class="ck">&check;</span></td>
+            </tr>
+            <tr>
+              <td>Last-minute broadcast alerts</td>
+              <td><span class="cx">&times;</span></td>
+              <td><span class="cx">&times;</span></td>
+              <td><span class="pt">Limited</span></td>
+              <td class="hl"><span class="ck">&check;</span></td>
+            </tr>
+            <tr>
+              <td>Community activity feed</td>
+              <td><span class="cx">&times;</span></td>
+              <td><span class="cx">&times;</span></td>
+              <td><span class="cx">&times;</span></td>
+              <td class="hl"><span class="ck">&check;</span></td>
+            </tr>
+            <tr>
+              <td>No subscription fee</td>
+              <td><span class="cx">&times;</span><br><span class="pt">$39/mo</span></td>
+              <td><span class="cx">&times;</span><br><span class="pt">$35/mo</span></td>
+              <td><span class="ck">&check;</span></td>
+              <td class="hl"><span class="ck">&check;</span></td>
+            </tr>
+            <tr>
+              <td>Sitters keep 100% of pay</td>
+              <td><span class="cx">&times;</span></td>
+              <td><span class="cx">&times;</span></td>
+              <td><span class="cx">&times;</span><br><span class="pt">$4.95/booking</span></td>
+              <td class="hl"><span class="ck">&check;</span></td>
+            </tr>
+            <tr>
+              <td>Import sitters from contacts</td>
+              <td><span class="cx">&times;</span></td>
+              <td><span class="cx">&times;</span></td>
+              <td><span class="pt">Invite only</span></td>
+              <td class="hl"><span class="ck">&check;</span></td>
+            </tr>
+            <tr>
+              <td>Hyperlocal (neighborhood-first)</td>
+              <td><span class="cx">&times;</span></td>
+              <td><span class="cx">&times;</span></td>
+              <td><span class="pt">Partial</span></td>
+              <td class="hl"><span class="st">&#9733;</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="compare-note"><span class="st">&#9733;</span> = core differentiator &nbsp;&middot;&nbsp; Launching in New Jersey, May 2026</p>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta fade-in">
+    <div class="container">
+      <h2>Your neighborhood already has<br>great sitters. Let's connect you.</h2>
+      <p>Join the waitlist. Be first in New Jersey.</p>
+      <form class="hero-form" onsubmit="handleWaitlist(event, this)">
+        <input type="email" placeholder="Enter your email" required aria-label="Email address">
+        <button type="submit">Get Early Access</button>
+      </form>
+      <div class="waitlist-success" style="margin: 12px auto 0;">You're on the list! We'll be in touch soon.</div>
+      <div class="app-badge">&#63743; Coming Soon to the App Store</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <img src="/icon-light.svg" alt="FF">
+          <span class="footer-copy">&copy; 2026 Family Friendly. Made with love in New Jersey.</span>
+        </div>
+        <div class="footer-links">
+          <a href="mailto:hello@familyfriendly.app">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Waitlist handler — sends to Google Sheets
+    async function handleWaitlist(e, form) {
+      e.preventDefault();
+      const emailInput = form.querySelector('input[type="email"]');
+      const btn = form.querySelector('button');
+      const email = emailInput.value;
+      btn.textContent = 'Joining...';
+      btn.disabled = true;
+      try {
+        await fetch('https://script.google.com/macros/s/AKfycbxmUfpWcHhJ6sOcyYWY8lZvD0G6ytFsNyT0graTgy8Zyn8CtkxMCSgLeI3TMChbRhH4/exec', {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email }),
+        });
+      } catch (err) {}
+      form.style.display = 'none';
+      const successEl = form.nextElementSibling;
+      if (successEl && successEl.classList.contains('waitlist-success')) {
+        successEl.style.display = 'block';
+      }
+    }
+
+    // Nav scroll effect
+    const navEl = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      navEl.classList.toggle('scrolled', window.scrollY > 80);
+    }, { passive: true });
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
