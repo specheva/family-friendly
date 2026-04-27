@@ -17,9 +17,11 @@
       "bundleIdentifier": "com.familyfriendly.app",
       "supportsTablet": true,
       "googleServicesFile": "./GoogleService-Info.plist",
-      "buildNumber": "1",
+      "buildNumber": "2",
       "infoPlist": {
-        "UIBackgroundModes": ["remote-notification"],
+        "UIBackgroundModes": [
+          "remote-notification"
+        ],
         "NSContactsUsageDescription": "Family Friendly uses your contacts to help you add trusted babysitters and neighbors to your network."
       },
       "entitlements": {
@@ -35,7 +37,11 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.READ_CONTACTS",
+        "android.permission.WRITE_CONTACTS"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -57,6 +63,13 @@
     ],
     "experiments": {
       "typedRoutes": false
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "908aaa73-b095-4844-984e-53f8dc8b0721"
+      }
+    },
+    "owner": "specheva"
   }
 }
